@@ -1,0 +1,11 @@
+-- 2026-12-16 — Processo formal de uniformes (migrations almox_status_emprestimo_efetivado e almox_processo_uniformes)
+-- * almox_emprestimos.tipo: EMPRESTIMO | TEMPORARIA (entrega temporária de intermitente/extra); status novo EFETIVADO.
+-- * almox_entrega_temporaria(func, itens, previsao, obs, unidade): só vínculo INTERMITENTE ou EXTRA; prazo padrão
+--   +7 dias (intermitente) ou o próprio dia (extra).
+-- * almox_efetivar_admissao(func, vinculo, itens_2a_muda, obs): temporária vira SAIDA_FUNCIONARIO (doc ENT-...),
+--   2ª muda no mesmo documento, vínculo atualizado; empréstimo temporário fica EFETIVADO.
+-- * almox_acertos / almox_acerto_itens + almox_acerto_desligamento(func, data, itens, obs, lavanderia):
+--   devolução peça a peça (posse, empréstimos e temporárias), decisão DESCONTAR (cobrança PENDENTE) ou
+--   ABONAR (cobrança PERDOADA com justificativa; exige função cobrancas), nada consta NC-..., inativa o cadastro.
+-- * almox_vw_pendencias passa a listar só desligados sem nada consta; almox_vw_emprestimos expõe tipo.
+-- * Dotação: grupo "Calca/Bermuda" corrigido para "Calça/Bermuda"; regra geral Calçado = 1.
