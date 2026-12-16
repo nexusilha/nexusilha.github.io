@@ -9,3 +9,12 @@
 --   ABONAR (cobrança PERDOADA com justificativa; exige função cobrancas), nada consta NC-..., inativa o cadastro.
 -- * almox_vw_pendencias passa a listar só desligados sem nada consta; almox_vw_emprestimos expõe tipo.
 -- * Dotação: grupo "Calca/Bermuda" corrigido para "Calça/Bermuda"; regra geral Calçado = 1.
+
+-- ---------------------------------------------------------------------
+-- 16/12/2026 — migração almox_sem_desconto_ocorrencias (aplicada via MCP)
+-- A empresa não desconta uniformes. No acerto de desligamento a peça que
+-- faltou vira PENDENCIA (devolução pendente, condiciona readmissão) ou ABONAR.
+-- Novos: almox_ocorrencias (escala: orientação → advertência escrita →
+-- suspensão 1 dia → suspensão maior/justa causa), almox_vw_pendencias_devolucao,
+-- almox_devolver_pendencia(acerto_item_id, qtd, para_lavanderia).
+-- ---------------------------------------------------------------------
